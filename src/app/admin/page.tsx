@@ -64,7 +64,7 @@ export default function AdminPage() {
   const act = useAction();
 
   useEffect(() => {
-    if (user === null) router.replace("/login");
+    if (user === null) router.replace("/login?next=/admin");
   }, [user, router]);
 
   const { data, reload } = useLive(

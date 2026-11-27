@@ -15,8 +15,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const { busy, error, run } = useAction();
 
+  // Back to the page that asked for sign-in (only paths inside this app)
+  const target = () => {
+    const next = new URLSearchParams(window.location.search).get("next");
+    return next && next.startsWith("/") && !next.startsWith("//") ? next : "/teams";
+  };
+
   useEffect(() => {
-    if (user) router.replace("/teams");
+    if (user) router.replace(target());
   }, [user, router]);
 
   async function submit(e: React.FormEvent) {
@@ -24,7 +30,7 @@ export default function LoginPage() {
     await run(async () => {
       const { error } = await supabase().auth.signInWithPassword({ email, password });
       if (error) throw error;
-      router.replace("/teams");
+      router.replace(target());
     });
   }
 

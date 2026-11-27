@@ -63,7 +63,7 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
   }, [user]);
 
   useEffect(() => {
-    if (user === null) router.replace("/login");
+    if (user === null) router.replace(`/login?next=${encodeURIComponent(window.location.pathname)}`);
     if (!user) return;
     ensureProfile(user).then(load);
   }, [user, load, router]);
