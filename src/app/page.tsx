@@ -1,69 +1,89 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import Link from "next/link";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { Logo } from "@/components/AuthShell";
+import { BetaRequestForm } from "@/components/BetaRequestForm";
+import { SiteFooter } from "@/components/SiteFooter";
+import { useUser } from "@/lib/hooks";
+
+const pillars = [
+  { title: "Playbooks", text: "Set up how you play and lead together through questions, agreements and poker tools. Then improve them through experiments." },
+  { title: "Journal", text: "A personal space to notice praise, experiments, tensions and news, and to reflect on yourself." },
+  { title: "Sessions", text: "Guided rituals: weekly hygiene, open selfwork, feedback, shared deciding, and conflict & insult resolution." },
+  { title: "Self-development", text: "Improve your individual team play and leader play through reflections alone and together. Become the founder and leader it takes to succeed." },
+];
+
+export default function Landing() {
+  const user = useUser();
+  const router = useRouter();
+  useEffect(() => {
+    if (user) router.replace("/teams");
+  }, [user, router]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen bg-gradient-to-b from-brand-soft via-white to-canvas">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
+        <Logo className="h-9" />
+        <Link href="/login" className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50">
+          Sign in
+        </Link>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 pb-20 pt-10">
+        <div className="max-w-3xl">
+          <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand shadow-sm">
+            Closed beta
+          </span>
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-6xl">
+            Act like <span className="underline">one</span> team,
+            <br />
+            <span className="text-brand">especially when the going gets tough.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-6 text-lg leading-relaxed text-slate-600">
+            The Groof Founder Team App helps co-founders pull together, grind through psychological walls until there is
+            flow and collective creativity, and turn colliding founder wills into co-creative power. Avoid the biggest source of
+            start-up failure, become the founder you need to be, build the capacity to go through the hard times together, and
+            deal with your fears.
           </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#request" className="rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow hover:bg-brand-dark">
+              Request beta access
+            </a>
+            <Link href="/signup?create=1" className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink hover:bg-slate-50">
+              I have an invite code
+            </Link>
+            <Link href="/signup?join=1" className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink hover:bg-slate-50">
+              Join existing teamspace
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {pillars.map((p) => (
+            <div key={p.title} className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-ink">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.text}</p>
+            </div>
+          ))}
         </div>
+
+        <section id="request" className="mt-20 scroll-mt-8 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand">Closed beta</span>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight">Request beta access</h2>
+            <p className="mt-2 text-slate-600">
+              We are opening the Groof Founder Team App to a small number of founder teams. Tell us about yours, and we&apos;ll send you a
+              personal invite code. Your co-founders then join your teamspace with your team code.
+            </p>
+          </div>
+          <div className="mt-8 max-w-2xl">
+            <BetaRequestForm />
+          </div>
+        </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }

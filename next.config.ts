@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Hide the Next.js developer button (bottom left) — it only exists in local development
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {
