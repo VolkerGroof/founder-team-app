@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Logo } from "@/components/AuthShell";
 import { BetaRequestForm } from "@/components/BetaRequestForm";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteTheme, ThemeToggle } from "@/components/SiteTheme";
 import { useUser } from "@/lib/hooks";
 
 const pillars = [
@@ -23,10 +24,12 @@ export default function Landing() {
   }, [user, router]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-brand-soft via-white to-canvas">
+    <SiteTheme>
+    <div className="min-h-screen bg-gradient-to-b from-brand-soft via-white to-canvas dark:bg-none dark:bg-[#0a1b2b]">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
         <Logo className="h-9" />
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href="https://calendar.app.google/T3FmizeW99GMvPDf9"
             target="_blank"
@@ -35,7 +38,7 @@ export default function Landing() {
           >
             Book a demo
           </a>
-          <Link href="/login" className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50">
+          <Link href="/login" className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50 dark:border-[#2a4054] dark:bg-transparent dark:text-white dark:hover:bg-white/5">
             Sign in
           </Link>
         </div>
@@ -43,15 +46,15 @@ export default function Landing() {
 
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-10">
         <div className="max-w-3xl">
-          <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand shadow-sm">
+          <span className="inline-block rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest text-brand shadow-sm dark:bg-white/5 dark:ring-1 dark:ring-[#2a4054]">
             Closed beta
           </span>
-          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-6xl">
+          <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-6xl dark:text-white">
             Act like <span className="underline">one</span> team,
             <br />
             <span className="text-brand">especially when the going gets tough.</span>
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-slate-600">
+          <p className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
             The Groof Founder Team App helps co-founders pull together, grind through psychological walls until there is
             flow and collective creativity, and turn colliding founder wills into co-creative power. Avoid the biggest source of
             start-up failure, become the founder you need to be, build the capacity to go through the hard times together, and
@@ -61,10 +64,10 @@ export default function Landing() {
             <a href="#request" className="rounded-xl bg-brand px-6 py-3 font-semibold text-white shadow hover:bg-brand-dark">
               Request beta access
             </a>
-            <Link href="/signup?create=1" className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink hover:bg-slate-50">
+            <Link href="/signup?create=1" className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink hover:bg-slate-50 dark:border-[#2a4054] dark:bg-transparent dark:text-white dark:hover:bg-white/5">
               I have an invite code
             </Link>
-            <Link href="/signup?join=1" className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink hover:bg-slate-50">
+            <Link href="/signup?join=1" className="rounded-xl border border-line bg-white px-6 py-3 font-semibold text-ink hover:bg-slate-50 dark:border-[#2a4054] dark:bg-transparent dark:text-white dark:hover:bg-white/5">
               Join existing teamspace
             </Link>
           </div>
@@ -72,18 +75,18 @@ export default function Landing() {
 
         <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-line bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-ink">{p.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.text}</p>
+            <div key={p.title} className="rounded-2xl border border-line bg-white p-6 shadow-sm dark:border-[#2a4054] dark:bg-transparent dark:shadow-none">
+              <h3 className="text-lg font-bold text-ink dark:text-brand">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{p.text}</p>
             </div>
           ))}
         </div>
 
-        <section id="request" className="mt-20 scroll-mt-8 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10">
+        <section id="request" className="mt-20 scroll-mt-8 rounded-3xl border border-line bg-white p-6 shadow-sm sm:p-10 dark:border-[#2a4054] dark:bg-white/[0.03] dark:shadow-none">
           <div className="max-w-2xl">
             <span className="text-xs font-bold uppercase tracking-widest text-brand">Closed beta</span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight">Request beta access</h2>
-            <p className="mt-2 text-slate-600">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight dark:text-white">Request beta access</h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-300">
               We are opening the Groof Founder Team App to a small number of founder teams. Tell us about yours, and we&apos;ll send you a
               personal invite code. Your co-founders then join your teamspace with your team code.
             </p>
@@ -95,5 +98,6 @@ export default function Landing() {
       </main>
       <SiteFooter />
     </div>
+    </SiteTheme>
   );
 }

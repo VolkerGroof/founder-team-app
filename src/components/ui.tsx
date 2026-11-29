@@ -57,7 +57,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
 
 export function Label({ children, hint }: { children: ReactNode; hint?: ReactNode }) {
   return (
-    <span className="mb-1 block text-sm font-semibold text-slate-700">
+    <span className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">
       {children}
       {hint && <span className="ml-1 font-normal text-slate-400">{hint}</span>}
     </span>

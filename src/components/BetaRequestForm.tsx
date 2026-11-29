@@ -30,7 +30,7 @@ export function BetaRequestForm() {
 
   if (sent) {
     return (
-      <div className="rounded-2xl bg-emerald-50 p-6 text-emerald-900">
+      <div className="rounded-2xl bg-emerald-50 p-6 text-emerald-900 dark:bg-emerald-400/10 dark:text-emerald-200">
         <div className="text-lg font-bold">Thank you, {name.split(" ")[0]}!</div>
         <p className="mt-1">We have received your request and will get back to you by email with your personal invite code.</p>
       </div>
@@ -59,7 +59,7 @@ export function BetaRequestForm() {
           </Select>
         </Field>
       </div>
-      <label className="flex items-start gap-2 text-sm text-slate-600">
+      <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
         <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
         <span>
           I agree that my data is used to process my beta request, as described in the{" "}

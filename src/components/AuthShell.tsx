@@ -17,7 +17,7 @@ export function Logo({ className = "h-8" }: { className?: string }) {
     <span className="inline-flex items-baseline gap-2 whitespace-nowrap leading-none" aria-label="Groof Founder Team App">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/groof-logo.png" alt="Groof" className={`${className} w-auto`} />
-      <span className={`${LOGO_TEXT[className] ?? "text-base"} font-bold text-black`}>Founder Team App</span>
+      <span className={`${LOGO_TEXT[className] ?? "text-base"} font-bold text-black dark:text-white`}>Founder Team App</span>
     </span>
   );
 }

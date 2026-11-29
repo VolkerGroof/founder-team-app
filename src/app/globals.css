@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Night view of the public website: only inside .site-dark (the app itself stays light) */
+@custom-variant dark (&:where(.site-dark, .site-dark *));
+
 @theme inline {
   --color-brand: #03b3f4;
   --color-brand-dark: #0290c7;
@@ -22,4 +25,20 @@ body {
 
 ::selection {
   background: #b3e8fc;
+}
+
+/* Night view: form controls and labels on the website */
+.site-dark input:not([type="checkbox"]),
+.site-dark select,
+.site-dark textarea {
+  background: #0f2638;
+  border-color: #2a4054;
+  color: #e8eef4;
+}
+.site-dark input::placeholder,
+.site-dark textarea::placeholder {
+  color: #7d8fa1;
+}
+.site-dark label {
+  color: #cbd5e1;
 }
