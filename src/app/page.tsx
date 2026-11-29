@@ -26,9 +26,19 @@ export default function Landing() {
     <div className="min-h-screen bg-gradient-to-b from-brand-soft via-white to-canvas">
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
         <Logo className="h-9" />
-        <Link href="/login" className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50">
-          Sign in
-        </Link>
+        <div className="flex items-center gap-2">
+          <a
+            href="https://calendar.app.google/T3FmizeW99GMvPDf9"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-dark"
+          >
+            Book a demo
+          </a>
+          <Link href="/login" className="rounded-xl border border-line bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm hover:bg-slate-50">
+            Sign in
+          </Link>
+        </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-20 pt-10">
