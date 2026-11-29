@@ -23,14 +23,13 @@ export function LogoMark({ className = "h-8" }: { className?: string }) {
           <stop offset="1" stopColor="#14d8a8" />
         </linearGradient>
         <radialGradient id={`core${id}`} cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="0.9" />
-          <stop offset="0.5" stopColor="#03b3f4" stopOpacity="0.35" />
+          <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="0.5" stopColor="#03b3f4" stopOpacity="0.18" />
           <stop offset="1" stopColor="#03b3f4" stopOpacity="0" />
         </radialGradient>
         <filter id={`glow${id}`} x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur stdDeviation="2.6" result="b" />
+          <feGaussianBlur stdDeviation="1.4" result="b" />
           <feMerge>
-            <feMergeNode in="b" />
             <feMergeNode in="b" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
