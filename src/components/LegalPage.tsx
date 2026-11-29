@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ReactNode } from "react";
+import { Logo } from "./AuthShell";
 import { SiteFooter } from "./SiteFooter";
 import { SiteTheme, ThemeToggle } from "./SiteTheme";
 
@@ -9,10 +10,8 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
     <SiteTheme>
     <div className="flex min-h-screen flex-col bg-canvas dark:bg-[#0a1b2b]">
       <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 pt-8">
-        <Link href="/" className="inline-flex items-baseline gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/groof-logo.png" alt="Groof" className="h-8 w-auto" />
-          <span className="text-[15px] font-bold text-black dark:text-white">Founder Team App</span>
+        <Link href="/">
+          <Logo className="h-8" />
         </Link>
         <ThemeToggle />
       </header>
