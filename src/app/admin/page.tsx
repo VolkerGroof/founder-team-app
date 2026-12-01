@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AppThemeRoot } from "@/components/AppTheme";
 import { Logo } from "@/components/AuthShell";
 import { Badge, Button, Card, CopyButton, Empty, ErrorNote, Field, Input, Spinner, Tabs, useAction } from "@/components/ui";
 import { fmtDateTime } from "@/lib/dates";
@@ -101,6 +102,7 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-canvas px-4 py-8">
+      <AppThemeRoot />
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex items-center justify-between">
           <Logo className="h-8" />

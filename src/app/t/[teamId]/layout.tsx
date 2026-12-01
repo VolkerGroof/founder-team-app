@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useParams, usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AppThemeRoot, AppThemeToggle } from "@/components/AppTheme";
 import { Logo } from "@/components/AuthShell";
 import { TeamContext, TeamCtx } from "@/components/TeamContext";
 import { Avatar, cx, Spinner } from "@/components/ui";
@@ -120,11 +121,11 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
   );
 
   const footer = (
-    <div className="border-t border-line pt-4">
+    <div className="flex items-center gap-1 border-t border-line pt-4">
       <Link
         href={`${base}/settings`}
         className={cx(
-          "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold",
+          "flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold",
           isActive("/settings") ? "bg-brand-soft text-brand-dark" : "text-slate-600 hover:bg-slate-100",
         )}
       >
@@ -134,11 +135,13 @@ export default function TeamLayout({ children }: { children: React.ReactNode }) 
           <span className="block truncate text-xs font-normal text-slate-400">Team & settings</span>
         </span>
       </Link>
+      <AppThemeToggle />
     </div>
   );
 
   return (
     <TeamContext.Provider value={ctx}>
+      <AppThemeRoot />
       <div className="min-h-screen lg:flex">
         {/* Sidebar desktop */}
         <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col justify-between border-r border-line bg-white p-4 lg:flex">

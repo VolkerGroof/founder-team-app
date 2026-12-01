@@ -219,7 +219,7 @@ export function MiniHistory({ own, peers = [] }: { own: HistoryPoint[]; peers?: 
     <svg viewBox={`0 0 ${W} ${H}`} className="h-[70px] w-full" role="img" aria-label="Development over time">
       {[2, 0, -2].map((v) => (
         <g key={v}>
-          <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke={v === 0 ? "#cbd5e1" : "#eef2f6"} strokeWidth={1} />
+          <line x1={pad.l} x2={W - pad.r} y1={y(v)} y2={y(v)} stroke={v === 0 ? "var(--color-slate-300)" : "var(--color-slate-100)"} strokeWidth={1} />
           <text x={pad.l - 4} y={y(v) + 3} textAnchor="end" className="fill-slate-400 text-[9px] font-semibold">
             {v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0"}
           </text>
@@ -245,7 +245,7 @@ export function MiniHistory({ own, peers = [] }: { own: HistoryPoint[]; peers?: 
           <g key={pl.name}>
             {pts.length > 1 && <path d={line(pts)} fill="none" stroke={colorOf(pl.name)} strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="3 3" />}
             {pts.map((p, i) => (
-              <circle key={i} cx={x(p)} cy={y(p.value)} r={3} fill="white" stroke={colorOf(pl.name)} strokeWidth={1.5}>
+              <circle key={i} cx={x(p)} cy={y(p.value)} r={3} fill="var(--surface)" stroke={colorOf(pl.name)} strokeWidth={1.5}>
                 <title>{`${pl.name} about you · ${fmtDate(p.date)} · ${p.value > 0 ? "+" : ""}${p.value}`}</title>
               </circle>
             ))}
@@ -254,7 +254,7 @@ export function MiniHistory({ own, peers = [] }: { own: HistoryPoint[]; peers?: 
       })}
       {ownS.length > 1 && <path d={line(ownS)} fill="none" stroke="var(--color-brand)" strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />}
       {ownS.map((p, i) => (
-        <circle key={i} cx={x(p)} cy={y(p.value)} r={3.5} fill="var(--color-brand)" stroke="white" strokeWidth={1.5}>
+        <circle key={i} cx={x(p)} cy={y(p.value)} r={3.5} fill="var(--color-brand)" stroke="var(--surface)" strokeWidth={1.5}>
           <title>{`You · ${fmtDate(p.date)} · ${p.value > 0 ? "+" : ""}${Number.isInteger(p.value) ? p.value : p.value.toFixed(1)}`}</title>
         </circle>
       ))}

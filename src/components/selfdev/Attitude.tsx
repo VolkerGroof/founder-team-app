@@ -35,7 +35,7 @@ export function LevelLadder({
         return (
           <div
             key={l.level}
-            className={cx("flex items-center gap-3 rounded-2xl border-2 px-4 py-3 transition", here ? "border-brand bg-brand-soft" : "border-line bg-white")}
+            className={cx("flex flex-wrap items-center gap-3 rounded-2xl border-2 px-4 py-3 transition", here ? "border-brand bg-brand-soft" : "border-line bg-white")}
           >
             <span
               className={cx(
@@ -45,11 +45,11 @@ export function LevelLadder({
             >
               {l.level}
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[11rem] flex-1">
               <div className="font-bold">{l.name}</div>
               <div className="text-sm italic text-slate-500">“{l.quote}”</div>
             </div>
-            <div className="flex flex-wrap justify-end gap-1">
+            <div className="ml-auto flex flex-wrap justify-end gap-1">
               {peers
                 .filter((p) => Math.min(5, Math.max(1, Math.round(p.score))) === l.level)
                 .map((p) => (
@@ -104,7 +104,7 @@ export function AttitudeHistory({ def, points, peers = [] }: { def: AttitudeDef;
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label={`Your ${def.name} scores over time`}>
         {[1, 2, 3, 4, 5].map((lv) => (
           <g key={lv}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(lv)} y2={y(lv)} stroke="#e2e8f0" strokeWidth={1} />
+            <line x1={pad.l} x2={W - pad.r} y1={y(lv)} y2={y(lv)} stroke="var(--color-slate-200)" strokeWidth={1} />
             <text x={pad.l - 10} y={y(lv) + 4} textAnchor="end" className="fill-slate-400 text-[11px] font-semibold">
               {lv}
             </text>
@@ -126,7 +126,7 @@ export function AttitudeHistory({ def, points, peers = [] }: { def: AttitudeDef;
             {line.points.map((p, i) => (
               <g key={i} onMouseEnter={() => setHover({ p, peer: true })} onMouseLeave={() => setHover(null)}>
                 <circle cx={x(p)} cy={y(p.score)} r={14} fill="transparent" />
-                <circle cx={x(p)} cy={y(p.score)} r={hover?.p === p ? 6 : 4.5} fill="white" stroke={colorOf(line.name)} strokeWidth={2} />
+                <circle cx={x(p)} cy={y(p.score)} r={hover?.p === p ? 6 : 4.5} fill="var(--surface)" stroke={colorOf(line.name)} strokeWidth={2} />
               </g>
             ))}
             {(() => {
@@ -148,7 +148,7 @@ export function AttitudeHistory({ def, points, peers = [] }: { def: AttitudeDef;
         {points.map((p, i) => (
           <g key={i} onMouseEnter={() => setHover({ p, peer: false })} onMouseLeave={() => setHover(null)}>
             <circle cx={x(p)} cy={y(p.score)} r={14} fill="transparent" />
-            <circle cx={x(p)} cy={y(p.score)} r={hover?.p === p ? 6 : 4.5} fill="var(--color-brand)" stroke="white" strokeWidth={2} />
+            <circle cx={x(p)} cy={y(p.score)} r={hover?.p === p ? 6 : 4.5} fill="var(--color-brand)" stroke="var(--surface)" strokeWidth={2} />
           </g>
         ))}
         {last && (
@@ -185,7 +185,7 @@ export function AttitudeHistory({ def, points, peers = [] }: { def: AttitudeDef;
       )}
       {hover && (
         <div
-          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg bg-ink px-2 py-1 text-xs font-semibold text-white shadow"
+          className="pointer-events-none absolute -translate-x-1/2 -translate-y-full rounded-lg bg-[#0f2233] px-2 py-1 text-xs font-semibold text-white shadow"
           style={{ left: `${(x(hover.p) / W) * 100}%`, top: `${(y(hover.p.score) / H) * 100}%`, marginTop: -12 }}
         >
           {hover.peer ? `${hover.p.name} about you · ` : ""}

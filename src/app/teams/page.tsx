@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AppThemeRoot } from "@/components/AppTheme";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/AuthShell";
@@ -65,6 +66,7 @@ export default function TeamsPage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-brand-soft to-canvas px-4 py-10">
+      <AppThemeRoot />
       <div className="mx-auto max-w-3xl">
         <div className="mb-10 flex items-center justify-between">
           <Logo className="h-9" />

@@ -3,14 +3,29 @@
 /* Night view of the public website: only inside .site-dark (the app itself stays light) */
 @custom-variant dark (&:where(.site-dark, .site-dark *));
 
-@theme inline {
+/* Colours are real CSS variables (not inlined), so the app's dark mode can swap them in one place */
+@theme {
   --color-brand: #03b3f4;
   --color-brand-dark: #0290c7;
   --color-brand-soft: #e6f7fe;
   --color-ink: #0f2233;
   --color-line: #e3e8ee;
   --color-canvas: #f6f9fb;
+}
+
+@theme inline {
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* card / panel surface (white in light mode) */
+  --surface: #ffffff;
+  /* one colour per co-founder in peer review charts */
+  --peer-1: #c026d3;
+  --peer-2: #ea580c;
+  --peer-3: #0d9488;
+  --peer-4: #7c3aed;
+  --peer-5: #a16207;
 }
 
 html,
@@ -41,4 +56,92 @@ body {
 }
 .site-dark label {
   color: #cbd5e1;
+}
+
+/* ---------------------------------------------------------------- App dark mode
+   Set on <html> by the app's theme switch. Swaps the palette the app uses, so every page follows. */
+html.app-dark {
+  color-scheme: dark;
+  --peer-1: #e0629e;
+  --peer-2: #e8873a;
+  --peer-3: #1fb8a3;
+  --peer-4: #a874f0;
+  --peer-5: #cfa312;
+  --surface: #10263a;
+  --color-canvas: #0a1b2b;
+  --color-ink: #e8eef4;
+  --color-line: #22394f;
+  --color-brand-soft: #0d3650;
+
+  --color-slate-50: #132a3f;
+  --color-slate-100: #183149;
+  --color-slate-200: #233b52;
+  --color-slate-300: #34506a;
+  --color-slate-400: #7f95aa;
+  --color-slate-500: #98abbd;
+  --color-slate-600: #b4c3d1;
+  --color-slate-700: #cdd8e2;
+  --color-slate-800: #dfe6ed;
+  --color-slate-900: #eef2f6;
+
+  --color-emerald-50: #0f2f30;
+  --color-emerald-100: #11393a;
+  --color-emerald-200: #17504a;
+  --color-emerald-700: #6ee7b7;
+  --color-emerald-800: #a7f3d0;
+  --color-emerald-900: #d1fae5;
+
+  --color-rose-50: #2c1d2e;
+  --color-rose-100: #3a2033;
+  --color-rose-200: #55283d;
+  --color-rose-700: #fda4af;
+  --color-rose-800: #fecdd3;
+
+  --color-violet-50: #1f1f44;
+  --color-violet-100: #272452;
+  --color-violet-200: #3a3172;
+  --color-violet-700: #c4b5fd;
+  --color-violet-800: #ddd6fe;
+  --color-violet-900: #ede9fe;
+
+  --color-amber-50: #2a2622;
+  --color-amber-100: #36301f;
+  --color-amber-200: #4d4021;
+  --color-amber-700: #fcd34d;
+  --color-amber-800: #fde68a;
+  --color-amber-900: #fef3c7;
+
+  --color-sky-50: #0e2d44;
+  --color-sky-100: #10354f;
+  --color-sky-200: #164766;
+  --color-sky-700: #7dd3fc;
+  --color-sky-800: #bae6fd;
+  --color-sky-900: #e0f2fe;
+}
+html.app-dark .bg-white,
+html.app-dark .bg-white\/70,
+html.app-dark .bg-white\/60 {
+  background-color: var(--surface);
+}
+html.app-dark .border-white {
+  border-color: var(--surface);
+}
+html.app-dark .from-white {
+  --tw-gradient-from: var(--surface);
+}
+html.app-dark .via-white {
+  --tw-gradient-via: var(--surface);
+}
+html.app-dark ::selection {
+  background: #0d4f73;
+}
+/* Colours used both as button backgrounds (white text) and as text: lighten only the text use */
+html.app-dark .text-brand-dark {
+  color: #4cc9f8;
+}
+html.app-dark .text-emerald-600 {
+  color: #34d399;
+}
+html.app-dark .text-rose-600 {
+  color: #fb7185;
 }

@@ -2,8 +2,9 @@
 
 import { useTeam } from "@/components/TeamContext";
 
-/** One fixed colour per co-founder in all peer review charts (checked for colour-blind separation). Blue stays "you". */
-export const PEER_COLORS = ["#7c3aed", "#ea580c", "#0d9488", "#c026d3", "#a16207"];
+/** One fixed colour per co-founder in all peer review charts (checked for colour-blind separation). Blue stays "you".
+ *  The values live in globals.css (--peer-1 … --peer-5), with lighter versions in the app's dark mode. */
+export const PEER_COLORS = ["var(--peer-1)", "var(--peer-2)", "var(--peer-3)", "var(--peer-4)", "var(--peer-5)"];
 
 /** Colour by co-founder name, in the order of the team members (the same in every chart) */
 export function usePeerColor() {
